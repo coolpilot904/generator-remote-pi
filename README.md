@@ -1,17 +1,39 @@
-# genmax-remote-pi
+# generator-remote-pi
 
-Start and stop a GENMAX remote-start generator from a Raspberry Pi, with no
-wire to the generator. A small CC1101 radio board on the Pi sends the same
-radio code as the generator's own key fob.
+Start and stop a remote-start generator from a Raspberry Pi, with no wire to
+the generator. A small CC1101 radio board on the Pi sends the same radio code
+as the generator's own key fob.
 
 Tested on one machine: a **GENMAX GM10500iETC** with the fob marked FCC ID
 `2BEHZCDT458-2`, a Raspberry Pi 5, and a 433 MHz CC1101 board with an SMA
-antenna. Other generators that ship a similar fixed-code 433.92 MHz fob will
-probably work the same way, but none have been tried.
+antenna.
+
+## Will it work on my generator?
+
+Only the GENMAX above has been tried. It should work on any generator whose
+fob sends a **fixed code** on 433.92 MHz, which is common on portable
+generators with a simple two button remote. It will not work as it is when:
+
+- **The fob uses a rolling code** (the code changes on every press, like a
+  car key). Replaying an old press does nothing. `decode.py` shows this: the
+  same button gives a different code each time, or no repeated code at all.
+- **The fob is on another frequency.** 315 MHz is common in North America.
+  The frequency is three numbers in `cc1101.py`, and a 433 MHz board's
+  antenna circuit is tuned for 433, so a 315 MHz fob wants a 315 MHz board.
+- **The generator has no radio fob.** Some are started by a wired remote
+  panel, a phone app over Bluetooth, or a two wire start contact. This is
+  not for those.
+- **The timing is different.** `send.py` uses the timing measured on our fob
+  (the table below). `decode.py` prints your fob's short, long and gap times;
+  if they are far from ours, the bit rate in `send.py` needs changing.
+
+To find out what your fob does before buying anything, search its FCC ID (on
+the back of the fob) at fccid.io: the filing gives the frequency. If you try
+this on another make, an issue saying what worked is welcome.
 
 **This starts an engine.** Read "Before you use it" below first.
 
-## What the fob sends
+## What the GENMAX fob sends
 
 | | |
 |---|---|
@@ -181,4 +203,4 @@ and cold weather starts.
 | `rules.py` | When to send and when not to, with no hardware in it |
 | `tests/test_rules.py` | Tests for every rule |
 
-MIT licence. Not affiliated with GENMAX.
+MIT licence. Not affiliated with GENMAX or any generator maker.
