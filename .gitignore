@@ -1,0 +1,7 @@
+fob.json
+*.bin
+*.rssi
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
